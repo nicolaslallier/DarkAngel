@@ -227,7 +227,7 @@ release: clean build ## Collect the release artifacts under dist/
 # the pull off this machine, where Docker Desktop's credential helper can fail
 # with "A specified logon session does not exist".
 #
-# The stack runs on the Mac Studio and serves the SPA and the API on :8088; the
+# The stack runs on the Mac mini and serves the SPA and the API on :8088; the
 # homelab's Infra NGINX terminates TLS for https://darkangel.infra.famillelallier.net
 # and proxies to it (deploy/nginx/darkangel.conf). PORTAINER_ENDPOINT_ID picks
 # the Portainer environment.

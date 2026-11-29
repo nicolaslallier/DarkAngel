@@ -15,15 +15,16 @@
 # The GitHub Actions deploy workflow pushes new images and then calls this
 # stack's webhook, which re-pulls the tag and recreates the services.
 #
-# The stack runs on the Mac Studio (Portainer environment set by the
+# The stack runs on the Mac mini (Portainer environment set by the
 # PORTAINER_ENDPOINT_ID repository variable), away from the Infra stack on the
 # homelab. So it reaches nothing over infra-net. Postgres and Prometheus' read
 # API are published on the homelab's LAN address (INFRA_HOST) by the Infra
 # NGINX, on 5432 and 8480 (Infra: nginx/conf.d/darkangel-lan.conf). Keycloak
-# and SeaweedFS run on the Mac mini (AUTH_HOST, s3.famillelallier.net).
+# and SeaweedFS run on the same Mac mini (AUTH_HOST, s3.famillelallier.net);
+# they are still reached by their LAN addresses, not over a shared network.
 #
 # `web` serves the SPA that web-assets copies into the darkangel-web volume and
-# proxies /api/ to darkangel-api, on port 8088 of the Mac Studio. TLS and the
+# proxies /api/ to darkangel-api, on port 8088 of the Mac mini. TLS and the
 # public name stay on the homelab: the Infra NGINX vhost for
 # https://darkangel.infra.famillelallier.net proxies everything to it.
 
